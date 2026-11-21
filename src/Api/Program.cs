@@ -16,6 +16,13 @@ using Services.Features.Categories.UseCases.GetCategory;
 using Services.Features.Categories.UseCases.DeleteCategory;
 using Services.Features.Categories.UseCases.UpdateCategory;
 
+using Services.Features.SalesChannels.UseCases.CreateSalesChannel;
+using Services.Features.SalesChannels.UseCases.GetSalesChannels;
+using Services.Features.SalesChannels.UseCases.GetSalesChannel;
+using Services.Features.SalesChannels.UseCases.DeleteSalesChannel;
+using Services.Features.SalesChannels.UseCases.UpdateSalesChannel;
+
+
 using Microsoft.EntityFrameworkCore;
 using Services.Persistence;
 
@@ -50,5 +57,12 @@ new GetCategories().MapEndpoints(app);
 new GetCategory().MapEndpoints(app);
 new UpdateCategory().MapEndpoints(app);
 new DeleteCategory().MapEndpoints(app);
+
+// Registra os endpoints de canal
+new CreateSalesChannel().MapEndpoints(app);
+new GetSalesChannels().MapEndpoints(app);
+new GetSalesChannel().MapEndpoints(app);
+new UpdateSalesChannel().MapEndpoints(app);
+new DeleteSalesChannel().MapEndpoints(app);
 
 app.Run();

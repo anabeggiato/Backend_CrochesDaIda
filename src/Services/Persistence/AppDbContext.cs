@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Services.Features.Products.Models;
 using Services.Features.Collections.Models;
 using Services.Features.Categories.Models;
+using Services.Features.SalesChannels.Models;
 
 namespace Services.Persistence;
 
@@ -15,6 +16,7 @@ public class AppDbContext : DbContext
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Collection> Collections => Set<Collection>();
     public DbSet<Category> Categories => Set<Category>();
+    public DbSet<SalesChannel> SalesChannels => Set<SalesChannel>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
