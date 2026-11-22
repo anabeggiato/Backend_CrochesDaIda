@@ -28,6 +28,12 @@ using Services.Features.Sales.UseCases.GetSale;
 using Services.Features.Sales.UseCases.DeleteSale;
 using Services.Features.Sales.UseCases.UpdateSale;
 
+using Services.Features.SaleItems.UseCases.CreateSaleItem;
+using Services.Features.SaleItems.UseCases.GetSaleItems;
+using Services.Features.SaleItems.UseCases.GetSaleItem;
+using Services.Features.SaleItems.UseCases.DeleteSaleItem;
+using Services.Features.SaleItems.UseCases.UpdateSaleItem;
+
 
 using Microsoft.EntityFrameworkCore;
 using Services.Persistence;
@@ -77,5 +83,12 @@ new GetSales().MapEndpoints(app);
 new GetSale().MapEndpoints(app);
 new UpdateSale().MapEndpoints(app);
 new DeleteSale().MapEndpoints(app);
+
+// Registra os endpoints dos itens de venda
+new CreateSaleItem().MapEndpoints(app);
+new GetSaleItems().MapEndpoints(app);
+new GetSaleItem().MapEndpoints(app);
+new UpdateSaleItem().MapEndpoints(app);
+new DeleteSaleItem().MapEndpoints(app);
 
 app.Run();

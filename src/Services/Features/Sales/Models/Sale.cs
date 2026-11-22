@@ -1,4 +1,5 @@
 using Services.Features.SalesChannels.Models;
+using Services.Features.SaleItems.Models;
 
 namespace Services.Features.Sales.Models;
 
@@ -12,4 +13,5 @@ public class Sale
     public decimal TotalAmount { get; set; }
     public string? Notes { get; set; }
     public SalesChannel SalesChannel { get; set; } = null!;
+    public ICollection<SaleItem> Items { get; set; } = new List<SaleItem>();
 }

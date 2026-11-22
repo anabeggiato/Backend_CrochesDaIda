@@ -1,5 +1,6 @@
 using Services.Features.Collections.Models;
 using Services.Features.Categories.Models;
+using Services.Features.SaleItems.Models;
 
 namespace Services.Features.Products.Models;
 
@@ -17,4 +18,5 @@ public class Product
     public Collection Collection { get; set; } = null!;
     public Guid CategoryId { get; set; }
     public Category Category {get;set;} = null;
+    public ICollection<SaleItem> SaleItems { get; set; } = new List<SaleItem>();
 }

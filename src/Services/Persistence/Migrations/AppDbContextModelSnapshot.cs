@@ -121,6 +121,41 @@ namespace Services.Persistence.Migrations
                     b.ToTable("Products", (string)null);
                 });
 
+            modelBuilder.Entity("Services.Features.SaleItems.Models.SaleItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("DiscountAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("SaleId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("TotalAmount")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("decimal(18,2)")
+                        .HasComputedColumnSql("(\"Quantity\" * \"UnitPrice\") - \"DiscountAmount\"", true);
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("SaleId");
+
+                    b.ToTable("Sale_Items", (string)null);
+                });
+
             modelBuilder.Entity("Services.Features.Sales.Models.Sale", b =>
                 {
                     b.Property<Guid>("Id")
@@ -195,6 +230,25 @@ namespace Services.Persistence.Migrations
                     b.Navigation("Collection");
                 });
 
+            modelBuilder.Entity("Services.Features.SaleItems.Models.SaleItem", b =>
+                {
+                    b.HasOne("Services.Features.Products.Models.Product", "Product")
+                        .WithMany("SaleItems")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Services.Features.Sales.Models.Sale", "Sale")
+                        .WithMany("Items")
+                        .HasForeignKey("SaleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Sale");
+                });
+
             modelBuilder.Entity("Services.Features.Sales.Models.Sale", b =>
                 {
                     b.HasOne("Services.Features.SalesChannels.Models.SalesChannel", "SalesChannel")
@@ -214,6 +268,16 @@ namespace Services.Persistence.Migrations
             modelBuilder.Entity("Services.Features.Collections.Models.Collection", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Services.Features.Products.Models.Product", b =>
+                {
+                    b.Navigation("SaleItems");
+                });
+
+            modelBuilder.Entity("Services.Features.Sales.Models.Sale", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("Services.Features.SalesChannels.Models.SalesChannel", b =>
