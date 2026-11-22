@@ -11,6 +11,9 @@
 *.user
 *.suo
 
+
 # OS files
 .DS_Store
 Thumbs.db
+
+/docs

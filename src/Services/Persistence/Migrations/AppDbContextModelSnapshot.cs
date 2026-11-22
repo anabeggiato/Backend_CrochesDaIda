@@ -121,6 +121,38 @@ namespace Services.Persistence.Migrations
                     b.ToTable("Products", (string)null);
                 });
 
+            modelBuilder.Entity("Services.Features.Sales.Models.Sale", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("DiscountAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(750)
+                        .HasColumnType("character varying(750)");
+
+                    b.Property<DateTime>("SaleDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<Guid>("SalesChannelId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SalesChannelId");
+
+                    b.ToTable("Sales", (string)null);
+                });
+
             modelBuilder.Entity("Services.Features.SalesChannels.Models.SalesChannel", b =>
                 {
                     b.Property<Guid>("Id")
@@ -163,6 +195,17 @@ namespace Services.Persistence.Migrations
                     b.Navigation("Collection");
                 });
 
+            modelBuilder.Entity("Services.Features.Sales.Models.Sale", b =>
+                {
+                    b.HasOne("Services.Features.SalesChannels.Models.SalesChannel", "SalesChannel")
+                        .WithMany("Sales")
+                        .HasForeignKey("SalesChannelId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SalesChannel");
+                });
+
             modelBuilder.Entity("Services.Features.Categories.Models.Category", b =>
                 {
                     b.Navigation("Products");
@@ -171,6 +214,11 @@ namespace Services.Persistence.Migrations
             modelBuilder.Entity("Services.Features.Collections.Models.Collection", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Services.Features.SalesChannels.Models.SalesChannel", b =>
+                {
+                    b.Navigation("Sales");
                 });
 #pragma warning restore 612, 618
         }

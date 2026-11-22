@@ -22,6 +22,12 @@ using Services.Features.SalesChannels.UseCases.GetSalesChannel;
 using Services.Features.SalesChannels.UseCases.DeleteSalesChannel;
 using Services.Features.SalesChannels.UseCases.UpdateSalesChannel;
 
+using Services.Features.Sales.UseCases.CreateSale;
+using Services.Features.Sales.UseCases.GetSales;
+using Services.Features.Sales.UseCases.GetSale;
+using Services.Features.Sales.UseCases.DeleteSale;
+using Services.Features.Sales.UseCases.UpdateSale;
+
 
 using Microsoft.EntityFrameworkCore;
 using Services.Persistence;
@@ -51,7 +57,7 @@ new GetCollection().MapEndpoints(app);
 new UpdateCollection().MapEndpoints(app);
 new DeleteCollection().MapEndpoints(app);
 
-// Registra os endpoints de coleção
+// Registra os endpoints de categoria
 new CreateCategory().MapEndpoints(app);
 new GetCategories().MapEndpoints(app);
 new GetCategory().MapEndpoints(app);
@@ -64,5 +70,12 @@ new GetSalesChannels().MapEndpoints(app);
 new GetSalesChannel().MapEndpoints(app);
 new UpdateSalesChannel().MapEndpoints(app);
 new DeleteSalesChannel().MapEndpoints(app);
+
+// Registra os endpoints de vendas
+new CreateSale().MapEndpoints(app);
+new GetSales().MapEndpoints(app);
+new GetSale().MapEndpoints(app);
+new UpdateSale().MapEndpoints(app);
+new DeleteSale().MapEndpoints(app);
 
 app.Run();
