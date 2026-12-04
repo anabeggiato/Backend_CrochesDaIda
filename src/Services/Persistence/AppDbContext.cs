@@ -5,6 +5,7 @@ using Services.Features.Categories.Models;
 using Services.Features.SalesChannels.Models;
 using Services.Features.Sales.Models;
 using Services.Features.SaleItems.Models;
+using Services.Features.Auth.Models;
 
 namespace Services.Persistence;
 
@@ -21,6 +22,7 @@ public class AppDbContext : DbContext
     public DbSet<SalesChannel> SalesChannels => Set<SalesChannel>();
     public DbSet<Sale> Sales => Set<Sale>();
     public DbSet<SaleItem> SaleItem => Set<SaleItem>();
+    public DbSet<AppUser> Users => Set<AppUser>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
