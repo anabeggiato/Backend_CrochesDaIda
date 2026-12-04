@@ -20,7 +20,7 @@ public class SaleConfiguration
         
         builder.Property(s => s.SaleDate)
             .IsRequired()
-            .HasColumnType("timestamp without time zone");
+            .HasColumnType("timestamp with time zone");
         
         builder.Property(s => s.Subtotal)
             .IsRequired()
@@ -36,6 +36,11 @@ public class SaleConfiguration
         
         builder.Property(s => s.Notes)
             .HasMaxLength(750);
+
+        builder.Property(s => s.Status)
+            .IsRequired()
+            .HasConversion<string>()
+            .HasMaxLength(20);
 
     }
 }

@@ -3,6 +3,7 @@ using Services.Features.Products.UseCases.GetProducts;
 using Services.Features.Products.UseCases.GetProduct;
 using Services.Features.Products.UseCases.DeleteProduct;
 using Services.Features.Products.UseCases.UpdateProduct;
+using Services.Features.Products.UseCases.UpdateProductStock;
 
 using Services.Features.Collections.UseCases.CreateCollection;
 using Services.Features.Collections.UseCases.GetCollections;
@@ -27,12 +28,10 @@ using Services.Features.Sales.UseCases.GetSales;
 using Services.Features.Sales.UseCases.GetSale;
 using Services.Features.Sales.UseCases.DeleteSale;
 using Services.Features.Sales.UseCases.UpdateSale;
+using Services.Features.Sales.UseCases.GetSalesSummary;
 
-using Services.Features.SaleItems.UseCases.CreateSaleItem;
 using Services.Features.SaleItems.UseCases.GetSaleItems;
 using Services.Features.SaleItems.UseCases.GetSaleItem;
-using Services.Features.SaleItems.UseCases.DeleteSaleItem;
-using Services.Features.SaleItems.UseCases.UpdateSaleItem;
 
 
 using Microsoft.EntityFrameworkCore;
@@ -54,6 +53,7 @@ new CreateProduct().MapEndpoints(app);
 new GetProducts().MapEndpoints(app);
 new GetProduct().MapEndpoints(app);
 new UpdateProduct().MapEndpoints(app);
+new UpdateProductStock().MapEndpoints(app);
 new DeleteProduct().MapEndpoints(app);
 
 // Registra os endpoints de coleção
@@ -80,15 +80,13 @@ new DeleteSalesChannel().MapEndpoints(app);
 // Registra os endpoints de vendas
 new CreateSale().MapEndpoints(app);
 new GetSales().MapEndpoints(app);
+new GetSalesSummary().MapEndpoints(app);
 new GetSale().MapEndpoints(app);
 new UpdateSale().MapEndpoints(app);
 new DeleteSale().MapEndpoints(app);
 
 // Registra os endpoints dos itens de venda
-new CreateSaleItem().MapEndpoints(app);
 new GetSaleItems().MapEndpoints(app);
 new GetSaleItem().MapEndpoints(app);
-new UpdateSaleItem().MapEndpoints(app);
-new DeleteSaleItem().MapEndpoints(app);
 
 app.Run();

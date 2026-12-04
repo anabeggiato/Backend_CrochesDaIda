@@ -19,7 +19,8 @@ public class CreateProduct : IEndpointDefinition
         decimal Price,
         bool IsAvailable,
         Guid CollectionId,
-        Guid CategoryId
+        Guid CategoryId,
+        int StockQuantity = 0
     );
 
     public record Response(
@@ -28,7 +29,8 @@ public class CreateProduct : IEndpointDefinition
         float Height,
         float Width,
         float Weight,
-        decimal Price
+        decimal Price,
+        int StockQuantity
     );
 
     public void MapEndpoints(IEndpointRouteBuilder app)
@@ -54,6 +56,9 @@ public class CreateProduct : IEndpointDefinition
                 "O preço deve ser maior que zero"
             );
         }
+
+        if (request.StockQuantity < 0)
+            return Results.BadRequest("O estoque não pode ser negativo.");
 
         if (request.Height <= 0)
         {
@@ -88,6 +93,7 @@ public class CreateProduct : IEndpointDefinition
             Weight = request.Weight,
             Price = request.Price,
             IsAvailable = request.IsAvailable,
+            StockQuantity = request.StockQuantity,
             CollectionId = request.CollectionId,
             CategoryId = request.CategoryId
         };
@@ -102,7 +108,8 @@ public class CreateProduct : IEndpointDefinition
             product.Height,
             product.Width,
             product.Weight,
-            product.Price
+            product.Price,
+            product.StockQuantity
         );
 
         return Results.Created(

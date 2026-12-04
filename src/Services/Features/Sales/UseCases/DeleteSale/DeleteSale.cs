@@ -2,55 +2,38 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
+using Services.Features.Sales.Models;
+using Services.Features.Inventory;
 using Services.Persistence;
 using Shared.Endpoints;
 
 namespace Services.Features.Sales.UseCases.DeleteSale;
 
+// Kept under the existing use-case name to avoid changing endpoint registration.
 public class DeleteSale : IEndpointDefinition
 {
-    public void MapEndpoints(IEndpointRouteBuilder app)
+    public void MapEndpoints(IEndpointRouteBuilder app) => app.MapPatch("/api/sales/{id:guid}/cancel", Handle);
+
+    private static async Task<IResult> Handle(Guid id, AppDbContext db, CancellationToken cancellationToken)
     {
-        app.MapDelete("/api/sales/{id}", Handle);
-    }
-
-    private static async Task<IResult> Handle(
-        string id,
-        AppDbContext db,
-        CancellationToken cancellationToken,
-        ILogger<DeleteSale> logger
-    )
-    {
-        if (!Guid.TryParse(id, out var saleId))
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        var updated = await db.Sales.Where(s => s.Id == id && s.Status == SaleStatus.Completed)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(s => s.Status, SaleStatus.Cancelled), cancellationToken);
+        if (updated == 0)
         {
-            return Results.BadRequest("O Id da venda é inválido.");
+            var exists = await db.Sales.AnyAsync(s => s.Id == id, cancellationToken);
+            return exists ? Results.Conflict("A venda já está cancelada.") : Results.NotFound("Venda não encontrada.");
         }
 
-        var sale = await db.Sales.FindAsync(
-            new object[] { saleId },
-            cancellationToken
-        );
-
-        if (sale is null)
+        var items = await db.SaleItem.AsNoTracking().Where(i => i.SaleId == id)
+            .Select(i => new { i.ProductId, i.Quantity }).ToListAsync(cancellationToken);
+        foreach (var group in items.GroupBy(i => i.ProductId))
         {
-            return Results.NotFound("Venda não encontrada");
+            var quantity = group.Sum(i => i.Quantity);
+            await InventoryService.IncreaseAsync(db, group.Key, quantity, cancellationToken);
         }
 
-        db.Sales.Remove(sale);
-        try
-        {
-            await db.SaveChangesAsync(cancellationToken);
-        }
-        catch (DbUpdateException exception)
-        {
-            logger.LogError(exception, "Erro ao excluir venda {saleId}.", saleId);
-            return Results.Problem(
-                title: "Não foi possível excluir a venda.",
-                statusCode: StatusCodes.Status500InternalServerError
-            );
-        }
-
-        return Results.Ok(new {message = "Venda excluída com sucesso."});
+        await transaction.CommitAsync(cancellationToken);
+        return Results.NoContent();
     }
 }

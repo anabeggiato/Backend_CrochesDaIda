@@ -18,7 +18,8 @@ public class GetProduct : IEndpointDefinition
         float Weight,
         decimal Price,
         bool IsAvailable,
-        Guid CollectionId
+        Guid CollectionId,
+        int StockQuantity
     );
 
     public void MapEndpoints(IEndpointRouteBuilder app)
@@ -53,7 +54,8 @@ public class GetProduct : IEndpointDefinition
             product.Weight,
             product.Price,
             product.IsAvailable,
-            product.CollectionId
+            product.CollectionId,
+            product.StockQuantity
         ));
     }
 }

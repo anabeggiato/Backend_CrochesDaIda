@@ -106,6 +106,11 @@ namespace Services.Persistence.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int>("StockQuantity")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
                     b.Property<float>("Weight")
                         .HasColumnType("decimal(18,2)");
 
@@ -169,11 +174,16 @@ namespace Services.Persistence.Migrations
                         .HasMaxLength(750)
                         .HasColumnType("character varying(750)");
 
-                    b.Property<DateTime>("SaleDate")
-                        .HasColumnType("timestamp without time zone");
+                    b.Property<DateTimeOffset>("SaleDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<Guid>("SalesChannelId")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.Property<decimal>("Subtotal")
                         .HasColumnType("decimal(18,2)");

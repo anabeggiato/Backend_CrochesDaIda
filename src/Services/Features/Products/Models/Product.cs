@@ -14,9 +14,10 @@ public class Product
     public float Weight { get; set; }
     public decimal Price { get; set; }
     public bool IsAvailable { get; set; }
+    public int StockQuantity { get; set; }
     public Guid CollectionId { get; set; }
     public Collection Collection { get; set; } = null!;
     public Guid CategoryId { get; set; }
-    public Category Category {get;set;} = null;
+    public Category Category {get;set;} = null!;
     public ICollection<SaleItem> SaleItems { get; set; } = new List<SaleItem>();
 }
