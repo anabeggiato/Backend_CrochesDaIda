@@ -52,7 +52,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
-        policy.WithOrigins("http://localhost:3000")
+        policy.WithOrigins(
+                "http://localhost:3000",
+                "https://admincrochesdaida.vercel.app")
             .AllowAnyHeader()
             .AllowAnyMethod());
 });
