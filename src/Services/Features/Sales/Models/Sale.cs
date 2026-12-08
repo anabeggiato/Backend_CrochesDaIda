@@ -18,6 +18,7 @@ public class Sale
     public decimal DiscountAmount { get; set; }
     public decimal TotalAmount { get; set; }
     public string? Notes { get; set; }
+    public string? SourceKey { get; set; }
     public SaleStatus Status { get; set; } = SaleStatus.Completed;
     public SalesChannel SalesChannel { get; set; } = null!;
     public ICollection<SaleItem> Items { get; set; } = new List<SaleItem>();

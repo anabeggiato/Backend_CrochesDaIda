@@ -37,6 +37,12 @@ public class SaleConfiguration
         builder.Property(s => s.Notes)
             .HasMaxLength(750);
 
+        builder.Property(s => s.SourceKey)
+            .HasMaxLength(200);
+
+        builder.HasIndex(s => s.SourceKey)
+            .IsUnique();
+
         builder.Property(s => s.Status)
             .IsRequired()
             .HasConversion<string>()

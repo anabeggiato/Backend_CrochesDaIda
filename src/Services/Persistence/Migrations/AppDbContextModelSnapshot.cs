@@ -167,6 +167,10 @@ namespace Services.Persistence.Migrations
                     b.Property<decimal>("DiscountAmount")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("ImportKey")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
                     b.Property<Guid>("ProductId")
                         .HasColumnType("uuid");
 
@@ -185,6 +189,9 @@ namespace Services.Persistence.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ImportKey")
+                        .IsUnique();
 
                     b.HasIndex("ProductId");
 
@@ -206,6 +213,10 @@ namespace Services.Persistence.Migrations
                         .HasMaxLength(750)
                         .HasColumnType("character varying(750)");
 
+                    b.Property<string>("SourceKey")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
                     b.Property<DateTimeOffset>("SaleDate")
                         .HasColumnType("timestamp with time zone");
 
@@ -224,6 +235,9 @@ namespace Services.Persistence.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SourceKey")
+                        .IsUnique();
 
                     b.HasIndex("SalesChannelId");
 

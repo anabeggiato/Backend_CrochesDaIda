@@ -16,4 +16,7 @@
 .DS_Store
 Thumbs.db
 
+# Local data import automations and generated review files
+/scripts/
+
 /docs

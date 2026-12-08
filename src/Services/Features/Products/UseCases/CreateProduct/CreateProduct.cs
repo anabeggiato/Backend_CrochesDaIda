@@ -70,9 +70,9 @@ public class CreateProduct : IEndpointDefinition
             return Results.BadRequest("A largura do produto deve ser maior que zero");
         }
 
-        if (request.Weight <= 0)
+        if (request.Weight < 0)
         {
-            return Results.BadRequest("O peso do produto deve ser maior que zero");
+            return Results.BadRequest("O peso do produto não pode ser negativo");
         }
 
         var categoryExists = await dbContext.Categories

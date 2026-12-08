@@ -250,3 +250,9 @@ Para um protótipo operacionalmente ideal, deixar explícito que o campo substit
 - Venda: `subtotal = soma dos totais líquidos das linhas`; `total = subtotal − desconto geral`.
 - Indicador de desconto total: `desconto geral + soma dos descontos por item` quando a intenção for informar o desconto concedido em toda a venda.
 - O servidor é a fonte final dos valores e deve ser tratado como autoritativo após salvar.
+
+## Autenticação do painel
+
+O painel deve iniciar numa tela de login com usuário e senha. Enviar `POST /api/auth/login` com `{ username, password }`; em sucesso, guardar `accessToken` e sua `expiresAt` em armazenamento protegido e enviar `Authorization: Bearer <accessToken>` nas chamadas seguintes. Tratar `401` como credenciais inválidas ou sessão expirada, limpar o token local e voltar ao login. A API não oferece refresh token ou logout com revogação; a sessão termina quando o token expira (padrão de 60 minutos).
+
+O primeiro usuário é criado uma única vez por `POST /api/auth/register`, com `{ username, password, bootstrapKey }`. Esse é um fluxo de configuração inicial, não cadastro público: o segredo temporário `bootstrapKey` precisa ser fornecido pelo responsável pela instalação e removido da configuração do servidor após criar a conta. O formulário de login comum não deve exibir esse campo. A API exige senha de 12 a 128 caracteres, limita login/cadastro a 10 requisições por minuto por IP e exige autenticação em todas as rotas de negócio.

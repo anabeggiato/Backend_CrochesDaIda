@@ -19,6 +19,7 @@ public class GetProducts : IEndpointDefinition
         decimal Price,
         bool IsAvailable,
         Guid CollectionId,
+        Guid CategoryId,
         int StockQuantity
     );
 
@@ -27,6 +28,20 @@ public class GetProducts : IEndpointDefinition
         app.MapGet("/api/products", Handle);
     }
 
+    public static Response Map(Services.Features.Products.Models.Product product) => new(
+        product.Id,
+        product.Name,
+        product.Description,
+        product.Height,
+        product.Width,
+        product.Weight,
+        product.Price,
+        product.IsAvailable,
+        product.CollectionId,
+        product.CategoryId,
+        product.StockQuantity
+    );
+
     private static async Task<IResult> Handle(
         AppDbContext dbContext
     )
@@ -34,20 +49,8 @@ public class GetProducts : IEndpointDefinition
         var products = await dbContext.Products
             .AsNoTracking()
             .OrderBy(product => product.Name)
-            .Select(product => new Response(
-                product.Id,
-                product.Name,
-                product.Description,
-                product.Height,
-                product.Width,
-                product.Weight,
-                product.Price,
-                product.IsAvailable,
-                product.CollectionId,
-                product.StockQuantity
-            ))
             .ToListAsync();
         
-        return Results.Ok(products);
+        return Results.Ok(products.Select(Map));
     }
 }

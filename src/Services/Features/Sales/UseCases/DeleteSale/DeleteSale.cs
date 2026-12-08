@@ -25,8 +25,14 @@ public class DeleteSale : IEndpointDefinition
             return exists ? Results.Conflict("A venda já está cancelada.") : Results.NotFound("Venda não encontrada.");
         }
 
-        var items = await db.SaleItem.AsNoTracking().Where(i => i.SaleId == id)
-            .Select(i => new { i.ProductId, i.Quantity }).ToListAsync(cancellationToken);
+        var isRegularSale = await db.Sales.AsNoTracking()
+            .Where(s => s.Id == id)
+            .Select(s => s.SourceKey == null)
+            .SingleAsync(cancellationToken);
+        var items = isRegularSale
+            ? await db.SaleItem.AsNoTracking().Where(i => i.SaleId == id)
+                .Select(i => new { i.ProductId, i.Quantity }).ToListAsync(cancellationToken)
+            : [];
         foreach (var group in items.GroupBy(i => i.ProductId))
         {
             var quantity = group.Sum(i => i.Quantity);

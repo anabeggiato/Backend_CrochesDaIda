@@ -36,6 +36,12 @@ public class SaleItemConfiguration
         builder.Property(s => s.DiscountAmount)
             .IsRequired()
             .HasColumnType("decimal(18,2)");
+
+        builder.Property(s => s.ImportKey)
+            .HasMaxLength(200);
+
+        builder.HasIndex(s => s.ImportKey)
+            .IsUnique();
         
         builder.Property(s => s.TotalAmount)
             .IsRequired()

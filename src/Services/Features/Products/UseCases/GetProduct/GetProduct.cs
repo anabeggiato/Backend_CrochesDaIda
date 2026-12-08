@@ -19,6 +19,7 @@ public class GetProduct : IEndpointDefinition
         decimal Price,
         bool IsAvailable,
         Guid CollectionId,
+        Guid CategoryId,
         int StockQuantity
     );
 
@@ -26,6 +27,20 @@ public class GetProduct : IEndpointDefinition
     {
         app.MapGet("/api/products/{id}", Handle);
     }
+
+    public static Response Map(Services.Features.Products.Models.Product product) => new(
+        product.Id,
+        product.Name,
+        product.Description,
+        product.Height,
+        product.Width,
+        product.Weight,
+        product.Price,
+        product.IsAvailable,
+        product.CollectionId,
+        product.CategoryId,
+        product.StockQuantity
+    );
 
     private static async Task<IResult> Handle(
         Guid id,
@@ -45,17 +60,6 @@ public class GetProduct : IEndpointDefinition
             return Results.NotFound();
         }
 
-        return Results.Ok(new Response(
-            product.Id,
-            product.Name,
-            product.Description,
-            product.Height,
-            product.Width,
-            product.Weight,
-            product.Price,
-            product.IsAvailable,
-            product.CollectionId,
-            product.StockQuantity
-        ));
+        return Results.Ok(Map(product));
     }
 }

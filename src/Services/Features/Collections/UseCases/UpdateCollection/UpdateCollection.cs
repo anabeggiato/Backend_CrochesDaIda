@@ -17,7 +17,7 @@ public class UpdateCollection : IEndpointDefinition
 
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
-        app.MapPut("api/collections/{id}", Handle);
+        app.MapPut("/api/collections/{id}", Handle);
     }
 
     private static async Task<IResult> Handle(

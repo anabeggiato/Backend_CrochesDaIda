@@ -13,5 +13,6 @@ public class SaleItem
     public int Quantity { get; set; }
     public decimal UnitPrice { get; set; }
     public decimal DiscountAmount { get; set; }
+    public string? ImportKey { get; set; }
     public decimal TotalAmount { get; private set; }
 }

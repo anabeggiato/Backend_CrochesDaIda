@@ -24,6 +24,7 @@ using Services.Features.SalesChannels.UseCases.DeleteSalesChannel;
 using Services.Features.SalesChannels.UseCases.UpdateSalesChannel;
 
 using Services.Features.Sales.UseCases.CreateSale;
+using Services.Features.Sales.UseCases.ImportHistoricalSales;
 using Services.Features.Sales.UseCases.GetSales;
 using Services.Features.Sales.UseCases.GetSale;
 using Services.Features.Sales.UseCases.DeleteSale;
@@ -47,6 +48,14 @@ using Services.Features.Auth;
 using Services.Features.Auth.Models;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+        policy.WithOrigins("http://localhost:3000")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
 
 // Registra o armazenamento em memória
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -104,6 +113,7 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
+app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
@@ -141,6 +151,7 @@ new DeleteSalesChannel().MapEndpoints(app);
 
 // Registra os endpoints de vendas
 new CreateSale().MapEndpoints(app);
+new ImportHistoricalSales().MapEndpoints(app);
 new GetSales().MapEndpoints(app);
 new GetSalesSummary().MapEndpoints(app);
 new GetSale().MapEndpoints(app);

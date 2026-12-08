@@ -10,6 +10,12 @@ namespace Services.Features.Categories.UseCases.DeleteCategory;
 
 public class DeleteCategory : IEndpointDefinition
 {
+    public record ConflictResponse(string Code, string Message);
+
+    public static IResult ProductsLinkedConflict() => Results.Conflict(
+        new ConflictResponse("category_in_use", "Há produtos usando esta categoria. Em vez de excluir, desative-a.")
+    );
+
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
         app.MapDelete("/api/categories/{id}", Handle);
@@ -35,6 +41,15 @@ public class DeleteCategory : IEndpointDefinition
         if (category is null)
         {
             return Results.NotFound("Categoria não encontrada");
+        }
+
+        var hasProducts = await db.Products
+            .AsNoTracking()
+            .AnyAsync(product => product.CategoryId == categoryId, cancellationToken);
+
+        if (hasProducts)
+        {
+            return ProductsLinkedConflict();
         }
 
         db.Categories.Remove(category);
